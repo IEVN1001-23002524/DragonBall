@@ -1,0 +1,119 @@
+<header class="topbar">
+  <div class="shell header-inner">
+    <a class="brand" href="#inicio"><img src="icons/icon-192.png" alt="" width="42" height="42"><span>DRAGON<span
+          class="brand-accent">BALL</span><small>ENCICLOPEDIA Z</small></span></a>
+    <div class="header-actions"><span class="connection" [class.offline]="!online()"><i></i>{{ online() ? 'En línea' :
+        'Sin conexión' }}</span>
+      @if (installEvent()) { <button class="install" (click)="install()">Instalar app</button> }
+      @else if (installed()) { <span class="connection">App instalada</span> }
+    </div>
+  </div>
+</header>
+<main id="inicio" class="shell">
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">UNIVERSO DRAGON BALL / PWA</span>
+      <h1>Conoce a los<br>guerreros <em>Z.</em></h1>
+      <p>Explora personajes, razas y niveles de poder del universo Dragon Ball. Consulta sus historias desde cualquier
+        dispositivo.</p><a href="#catalogo" class="primary">Explorar personajes <span>↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb"><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    </div>
+  </section>
+  <section id="catalogo" class="catalog" aria-label="Catálogo de personajes">
+    <div class="section-heading">
+      <div><span class="eyebrow dark">BASE DE DATOS</span>
+        <h2>Personajes</h2>
+      </div><span class="count">{{ characters().length }} registros</span>
+    </div>
+    @if (!online() || saved()) { <p class="notice" role="status">{{ !online() ? 'Sin Internet. ' : '' }}{{ saved() ? 'Se
+      muestra la última información guardada.' : 'Solo están disponibles los datos e imágenes previamente guardados.' }}
+    </p> }
+    <div class="filters"><label>Buscar por nombre<input type="search" placeholder="Ej. Goku" [value]="query()"
+          (input)="search($any($event.target).value)"></label><label>Raza<select [value]="race()"
+          (change)="filter($any($event.target).value)">
+          <option value="">Todas las razas</option>@for (item of races(); track item) { <option [value]="item">{{ item
+            }}</option> }
+        </select></label><button class="secondary refresh" (click)="load()" [disabled]="loading()">Actualizar</button>
+    </div>
+    @if (loading()) { <div class="state" role="status"><span class="spinner"></span>
+      <p>Cargando personajes...</p>
+    </div> }
+    @else if (error()) { <div class="state" role="alert">
+      <h3>No se pudo cargar el catálogo</h3>
+      <p>{{ error() }}</p><button class="secondary" (click)="load()">Reintentar</button>
+    </div> }
+    @else if (!filtered().length) { <div class="state">
+      <h3>No encontramos personajes</h3>
+      <p>Prueba con otro nombre o raza.</p><button class="secondary" (click)="search(''); filter('')">Limpiar
+        filtros</button>
+    </div> }
+    @else {
+    <p class="result-count" aria-live="polite">{{ filtered().length }} personajes encontrados</p>
+    <div class="cards">
+      @for (character of visible(); track character.id) {
+      <article class="character-card">
+        <div class="portrait"><span class="tag">{{ character.race || 'Sin raza' }}</span><img [src]="character.image"
+            [alt]="character.name" (error)="fallback($event)"></div>
+        <div class="card-body">
+          <h3>{{ character.name }}</h3>
+          <p class="affiliation">{{ character.affiliation || 'Sin afiliación' }}</p>
+          <dl>
+            <div>
+              <dt>Ki base</dt>
+              <dd>{{ character.ki }}</dd>
+            </div>
+            <div>
+              <dt>Ki máximo</dt>
+              <dd>{{ character.maxKi }}</dd>
+            </div>
+          </dl><button class="details" (click)="openDetails(character, detailDialog)">Ver información
+            <span>→</span></button>
+        </div>
+      </article>
+      }
+    </div>
+    <nav class="pagination" aria-label="Páginas del catálogo"><button class="secondary" [disabled]="page() === 1"
+        (click)="changePage(-1)">Anterior</button><span>Página {{ page() }} de {{ totalPages() }}</span><button
+        class="secondary" [disabled]="page() === totalPages()" (click)="changePage(1)">Siguiente</button></nav>
+    }
+  </section>
+  <section class="pwa-help"><img src="icons/icon-192.png" alt="" width="52" height="52">
+    <div>
+      <h2>Lleva DragonBall contigo</h2>
+      <p>En un navegador compatible, usa la opción de instalar del menú. Para consultar sin conexión, abre primero el
+        catálogo con Internet.</p>
+    </div>@if (installEvent()) { <button class="primary" (click)="install()">Instalar</button> }
+  </section>
+</main>
+<footer>
+  <div class="shell">DragonBall · Práctica Angular PWA <a href="https://web.dragonball-api.com/documentation"
+      target="_blank" rel="noopener noreferrer">Datos: Dragon Ball API ↗</a><small>Proyecto educativo no
+      oficial.</small></div>
+</footer>
+<dialog #detailDialog (close)="selected.set(null)"><button class="close" aria-label="Cerrar información"
+    (click)="detailDialog.close()">×</button>@if (selected(); as c) { <div class="dialog-content">
+    <div class="dialog-art"><img [src]="c.image" [alt]="c.name" (error)="fallback($event)"></div>
+    <div><span class="eyebrow dark">{{ c.race }}</span>
+      <h2>{{ c.name }}</h2>
+      <p>{{ c.description || 'Sin descripción disponible.' }}</p>
+      <dl class="detail-stats">
+        <div>
+          <dt>Género</dt>
+          <dd>{{ c.gender }}</dd>
+        </div>
+        <div>
+          <dt>Afiliación</dt>
+          <dd>{{ c.affiliation }}</dd>
+        </div>
+        <div>
+          <dt>Ki</dt>
+          <dd>{{ c.ki }}</dd>
+        </div>
+        <div>
+          <dt>Ki máximo</dt>
+          <dd>{{ c.maxKi }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div> }</dialog>
