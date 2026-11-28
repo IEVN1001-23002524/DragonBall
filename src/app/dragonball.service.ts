@@ -14,7 +14,6 @@ export class DragonballService {
     });
   }
 
-  // Recorre las páginas de la API sin suponer cuántos personajes existen.
   getCharacters(): Observable<Character[]> {
     return this.getPage(1).pipe(
       expand(response => response.meta.currentPage < response.meta.totalPages
