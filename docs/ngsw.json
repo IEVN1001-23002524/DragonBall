@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1795875541692,
+  "timestamp": 1795876059186,
   "index": "/DragonBall/index.html",
   "assetGroups": [
     {
@@ -62,7 +62,7 @@
     "/DragonBall/icons/icon-192.png": "b6ae4d2478482e11202232edc09ec83ee30e6a70",
     "/DragonBall/icons/icon-512.png": "919bdd0b1e593667a566e19b5d40dc0ca3f77c2a",
     "/DragonBall/icons/icon-maskable-512.png": "faad6d9ce51287e94b9fc57ad0692706df7c15e2",
-    "/DragonBall/index.html": "1c25c34ffd2ecc0f2525c0c2b803613080ac1953",
+    "/DragonBall/index.html": "e9a67cdf6d6efe282ee8dc389292b614ed5965c8",
     "/DragonBall/main-E4S5CKDS.js": "179696a4c6636c0976de837fc982c00fbece26ca",
     "/DragonBall/manifest.webmanifest": "5361ea9285f1f5a2f22edfb9ce44b0d7c3d13d60",
     "/DragonBall/placeholder.svg": "152d0b705edb6bff0dc7d140bffaddc41be4641c",
